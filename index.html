@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Writing Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e0e;
+    --bg-card: #161616;
+    --bg-card-hover: #1c1c1c;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.15);
+    --text-primary: #f0ede8;
+    --text-secondary: #888;
+    --text-muted: #555;
+    --accent: #c8b8a2;
+    --accent-dim: rgba(200, 184, 162, 0.12);
+    --phase-1: #7F77DD;
+    --phase-2: #1D9E75;
+    --phase-3: #D85A30;
+    --phase-1-dim: rgba(127, 119, 221, 0.12);
+    --phase-2-dim: rgba(29, 158, 117, 0.12);
+    --phase-3-dim: rgba(216, 90, 48, 0.12);
+    --phase-1-text: #AFA9EC;
+    --phase-2-text: #5DCAA5;
+    --phase-3-text: #F0997B;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    padding: 80px 48px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .meta-value {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+  }
+
+  .phase-block {
+    padding: 56px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .phase-block:last-child {
+    border-bottom: none;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .phase-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .tag-1 { background: var(--phase-1-dim); color: var(--phase-1-text); }
+  .tag-2 { background: var(--phase-2-dim); color: var(--phase-2-text); }
+  .tag-3 { background: var(--phase-3-dim); color: var(--phase-3-text); }
+
+  .phase-duration {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .phase-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .phase-1 .phase-title { color: var(--phase-1-text); }
+  .phase-2 .phase-title { color: var(--phase-2-text); }
+  .phase-3 .phase-title { color: var(--phase-3-text); }
+
+  .phase-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin-bottom: 36px;
+    line-height: 1.7;
+  }
+
+  .tasks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .tasks-grid { grid-template-columns: 1fr; }
+    .hero, .main { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 48px; }
+  }
+
+  .task-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+    user-select: none;
+  }
+
+  .task-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+  }
+
+  .task-card.done {
+    opacity: 0.5;
+  }
+
+  .task-card.done .task-title {
+    text-decoration: line-through;
+    text-decoration-color: var(--text-muted);
+  }
+
+  .task-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .task-card.done .task-check {
+    background: var(--text-muted);
+    border-color: var(--text-muted);
+  }
+
+  .task-check svg {
+    display: none;
+  }
+
+  .task-card.done .task-check svg {
+    display: block;
+  }
+
+  .task-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .task-detail {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .task-freq {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .progress-section {
+    padding: 40px 0 0;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .progress-pct {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .progress-track {
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  .truth-block {
+    margin-top: 56px;
+    padding: 32px;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .truth-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .truth-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .truth-list li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .truth-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+
+  .writers-block {
+    margin-top: 20px;
+    padding: 24px 32px;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .writer-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .writer-row { grid-template-columns: 1fr; }
+    .tasks-grid { grid-template-columns: 1fr; }
+  }
+
+  .writer-card {
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 0.5px solid var(--border);
+  }
+
+  .writer-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .writer-why {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Resources */
+  .resources-section {
+    padding: 56px 0;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: 0.5px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .tab-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+  .tab-btn.active {
+    background: var(--bg-card);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .tab-intro {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  .res-group-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 28px 0 12px;
+  }
+
+  .res-group-label:first-of-type { margin-top: 0; }
+
+  .res-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 580px) { .res-grid { grid-template-columns: 1fr; } }
+
+  .res-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .res-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+  }
+
+  .res-card::after {
+    content: '↗';
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .res-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    padding-right: 20px;
+  }
+
+  .res-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .res-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .res-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    width: fit-content;
+  }
+
+  .free-badge { background: var(--phase-2-dim); color: var(--phase-2-text); }
+  .paid-badge { background: var(--phase-3-dim); color: var(--phase-3-text); }
+  .mixed-badge { background: var(--phase-1-dim); color: var(--phase-1-text); }
+
+  /* Books */
+  .book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .book-card {
+    padding: 20px;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .book-phase-tag {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .phase-1-book .book-phase-tag { background: var(--phase-1-dim); color: var(--phase-1-text); }
+  .phase-2-book .book-phase-tag { background: var(--phase-2-dim); color: var(--phase-2-text); }
+  .phase-3-book .book-phase-tag { background: var(--phase-3-dim); color: var(--phase-3-text); }
+
+  .book-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .book-author {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .book-note {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .book-link {
+    font-size: 12px;
+    color: var(--phase-2-text);
+    text-decoration: none;
+  }
+
+  .book-link:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Writing roadmap · 2025</p>
+  <h1>From engineer<br>to <em>clear thinker</em><br>on paper.</h1>
+  <p class="hero-sub">A 6-month plan to develop your writing voice, ship consistently across your blog, Twitter/X, and LinkedIn, and build the kind of presence that creates real opportunities.</p>
+  <div class="meta-row">
+    <div class="meta-item">
+      <span class="meta-label">Timeline</span>
+      <span class="meta-value">6 months</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Weekly commitment</span>
+      <span class="meta-value">1–2 hours</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Audience</span>
+      <span class="meta-value">Engineers + general public</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Platforms</span>
+      <span class="meta-value">Blog · Twitter/X · LinkedIn</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="progress-section">
+    <div class="progress-header">
+      <span class="progress-label">Overall progress</span>
+      <span class="progress-pct" id="overall-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="overall-bar" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block phase-1">
+    <div class="phase-header">
+      <span class="phase-tag tag-1">Phase 1</span>
+      <span class="phase-duration">Months 1–2</span>
+    </div>
+    <h2 class="phase-title">Build the habit, find your voice</h2>
+    <p class="phase-desc">Before worrying about style or audience, you need reps. Most clunky writing comes from not writing enough. This phase is about volume with zero pressure to be good.</p>
+    <div class="tasks-grid" id="phase1-tasks">
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Write a daily brain dump</div>
+        <div class="task-detail">5–10 minutes of unfiltered writing each morning. No editing. The goal is to disconnect writing from performing.</div>
+        <div class="task-freq">Daily · 10 min</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Read one essay per week</div>
+        <div class="task-detail">Pick writers with clear, direct styles. Paul Graham and Morgan Housel are great starting points for engineers who want to write with clarity and weight.</div>
+        <div class="task-freq">Weekly · 20 min</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Study one piece you like — structurally</div>
+        <div class="task-detail">After reading, ask: how did they open? Where did they transition? What made it flow? You're reverse-engineering craft, not ideas.</div>
+        <div class="task-freq">Weekly · 15 min</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Post 2x per week on Twitter/X</div>
+        <div class="task-detail">Short form first. One idea, one tweet. It's a low-stakes way to practice saying something clear in a tight space. No pressure to perform — just ship.</div>
+        <div class="task-freq">2× week · 15 min</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Keep an "idea log"</div>
+        <div class="task-detail">A running note (Notion, Apple Notes, anywhere) of things you notice, opinions you hold, questions you can't stop thinking about. This becomes your content backlog.</div>
+        <div class="task-freq">Ongoing</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Read "On Writing Well" by Zinsser</div>
+        <div class="task-detail">The single most practical book on non-fiction writing. Especially the chapters on clutter — this will directly fix what feels "clunky" about your current writing.</div>
+        <div class="task-freq">Month 1–2</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block phase-2">
+    <div class="phase-header">
+      <span class="phase-tag tag-2">Phase 2</span>
+      <span class="phase-duration">Months 3–4</span>
+    </div>
+    <h2 class="phase-title">Learn to structure. Start publishing.</h2>
+    <p class="phase-desc">Once writing feels less painful, you need to learn how to take someone from point A to point B. This is where flow actually comes from — it's structure, not vocabulary.</p>
+    <div class="tasks-grid" id="phase2-tasks">
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Publish your first blog post</div>
+        <div class="task-detail">Write about something you understand deeply — a problem you solved, a concept you had to learn the hard way. Expertise is your unfair advantage over "writers".</div>
+        <div class="task-freq">Month 3</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Learn the "spine" structure</div>
+        <div class="task-detail">Every good piece has a spine: a single idea it's really about. Practice writing one sentence that captures the spine of each piece before you write it.</div>
+        <div class="task-freq">Practice each piece</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Write 1 LinkedIn post per week</div>
+        <div class="task-detail">LinkedIn rewards a different format than Twitter — a short story, a lesson, a take on something in your week. This is where professional opportunities come from.</div>
+        <div class="task-freq">Weekly · 30 min</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Practice the edit pass</div>
+        <div class="task-detail">After a first draft, do one pass where the only goal is removing words. Cut every word that isn't doing work. This is the single biggest lever for flow.</div>
+        <div class="task-freq">Every draft</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Read your writing out loud</div>
+        <div class="task-detail">Where you stumble, the reader will stumble. Where you breathe, the reader breathes. Out-loud reading reveals bad flow instantly — faster than any other technique.</div>
+        <div class="task-freq">Every draft</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Build a "swipe file"</div>
+        <div class="task-detail">Save every opening line, transition, or closing that makes you feel something when you read it. These become patterns you internalize over time, not copy.</div>
+        <div class="task-freq">Ongoing</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-block phase-3">
+    <div class="phase-header">
+      <span class="phase-tag tag-3">Phase 3</span>
+      <span class="phase-duration">Months 5–6</span>
+    </div>
+    <h2 class="phase-title">Develop your angle. Grow intentionally.</h2>
+    <p class="phase-desc">Now you have a body of work. This phase is about sharpening what makes your writing specifically yours — and making it work harder for your career and brand.</p>
+    <div class="tasks-grid" id="phase3-tasks">
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Define your "beat"</div>
+        <div class="task-detail">What is the intersection you own? For example: "building products in Africa" or "the human side of engineering". A beat gives people a reason to follow you specifically.</div>
+        <div class="task-freq">Month 5 · One-time</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Ship a "flagship" piece</div>
+        <div class="task-detail">A longer, more ambitious blog post — the kind you'd be proud to send to anyone. Spend 2 weeks on it. This becomes your best calling card when opportunities come.</div>
+        <div class="task-freq">Month 5–6</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Repurpose everything</div>
+        <div class="task-detail">One blog post → 3 tweets → 1 LinkedIn post. You already did the thinking. Repurposing multiplies reach with minimal extra effort and makes the ideas stick.</div>
+        <div class="task-freq">Every blog post</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Get external feedback</div>
+        <div class="task-detail">Share a piece with someone who will be honest — a peer, a mentor, or a writing community. What confused them? What did they want more of? External eyes accelerate growth fast.</div>
+        <div class="task-freq">Monthly</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Audit your best and worst pieces</div>
+        <div class="task-detail">Look at what resonated and what didn't. Look at what you're proud of and what felt flat. Your own patterns will become obvious. Write down what you notice.</div>
+        <div class="task-freq">Month 6 · One-time</div>
+      </div>
+
+      <div class="task-card" onclick="toggle(this)">
+        <div class="task-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="task-title">Write for a non-technical reader</div>
+        <div class="task-detail">Take one technical thing you understand deeply and write it for someone who knows nothing. This is the hardest and most valuable skill you can build as an engineer who writes.</div>
+        <div class="task-freq">Once per month</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Resources Library -->
+  <div class="resources-section">
+    <p class="section-eyebrow">Resource library</p>
+
+    <!-- Tab Nav -->
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" onclick="switchTab(event,'essays')" role="tab">Essays to read</button>
+      <button class="tab-btn" onclick="switchTab(event,'books')" role="tab">Books</button>
+      <button class="tab-btn" onclick="switchTab(event,'courses')" role="tab">Courses & guides</button>
+      <button class="tab-btn" onclick="switchTab(event,'newsletters')" role="tab">Newsletters</button>
+    </div>
+
+    <!-- Essays Tab -->
+    <div id="tab-essays" class="tab-panel active">
+      <p class="tab-intro">One essay per week — read with a pen in hand, and ask: how did they open? where do they transition? what makes this flow?</p>
+
+      <p class="res-group-label">Paul Graham · Clear thinking made visible</p>
+      <div class="res-grid">
+        <a class="res-card" href="http://paulgraham.com/writing44.html" target="_blank">
+          <span class="res-title">Writing, Briefly</span>
+          <span class="res-meta">Free · ~3 min · paulgraham.com</span>
+          <span class="res-note">His shortest, most direct advice on how to write well. Start here.</span>
+        </a>
+        <a class="res-card" href="http://paulgraham.com/essay.html" target="_blank">
+          <span class="res-title">The Age of the Essay</span>
+          <span class="res-meta">Free · ~20 min · paulgraham.com</span>
+          <span class="res-note">What essays actually are — and why school taught you the wrong model.</span>
+        </a>
+        <a class="res-card" href="http://paulgraham.com/useful.html" target="_blank">
+          <span class="res-title">How to Write Usefully</span>
+          <span class="res-meta">Free · ~10 min · paulgraham.com</span>
+          <span class="res-note">The four qualities of useful writing: importance, novelty, correctness, strength.</span>
+        </a>
+        <a class="res-card" href="http://paulgraham.com/words.html" target="_blank">
+          <span class="res-title">Putting Ideas into Words</span>
+          <span class="res-meta">Free · ~5 min · paulgraham.com</span>
+          <span class="res-note">Why writing forces clarity — and what that means for your thinking.</span>
+        </a>
+      </div>
+
+      <p class="res-group-label">Morgan Housel · Simple ideas, deep weight</p>
+      <div class="res-grid">
+        <a class="res-card" href="https://collabfund.com/blog/the-art-of-changing-your-mind/" target="_blank">
+          <span class="res-title">The Art of Changing Your Mind</span>
+          <span class="res-meta">Free · ~8 min · collabfund.com</span>
+          <span class="res-note">Study the transitions — he makes hard pivots look effortless.</span>
+        </a>
+        <a class="res-card" href="https://collabfund.com/blog/story/" target="_blank">
+          <span class="res-title">The Seduction of Pessimism</span>
+          <span class="res-meta">Free · ~10 min · collabfund.com</span>
+          <span class="res-note">A masterclass in using a surprising idea as a hook. Pay attention to the opening.</span>
+        </a>
+        <a class="res-card" href="https://collabfund.com/blog/how-i-think-about-debt/" target="_blank">
+          <span class="res-title">How I Think About Debt</span>
+          <span class="res-meta">Free · ~8 min · collabfund.com</span>
+          <span class="res-note">Watch how he takes a "boring" topic and makes it feel urgent and personal.</span>
+        </a>
+      </div>
+
+      <p class="res-group-label">George Orwell · The gold standard for clarity</p>
+      <div class="res-grid">
+        <a class="res-card" href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/" target="_blank">
+          <span class="res-title">Politics and the English Language</span>
+          <span class="res-meta">Free · ~25 min · orwellfoundation.com</span>
+          <span class="res-note">The most important essay ever written about writing clearly. Read it twice.</span>
+        </a>
+        <a class="res-card" href="https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/why-i-write/" target="_blank">
+          <span class="res-title">Why I Write</span>
+          <span class="res-meta">Free · ~10 min · orwellfoundation.com</span>
+          <span class="res-note">Forces you to ask the same question of yourself. Your answer will shape everything.</span>
+        </a>
+      </div>
+
+      <p class="res-group-label">Julia Evans · Technical writing with warmth</p>
+      <div class="res-grid">
+        <a class="res-card" href="https://jvns.ca/blog/2016/05/22/how-do-you-write-blog-posts/" target="_blank">
+          <span class="res-title">Advice for Aspiring Tech Bloggers</span>
+          <span class="res-meta">Free · ~8 min · jvns.ca</span>
+          <span class="res-note">Honest, practical, written by someone who built a massive audience purely by writing well.</span>
+        </a>
+        <a class="res-card" href="https://jvns.ca/blog/2023/06/05/some-blogging-myths/" target="_blank">
+          <span class="res-title">Some Blogging Myths</span>
+          <span class="res-meta">Free · ~5 min · jvns.ca</span>
+          <span class="res-note">Kills the excuses before they start. Short and useful.</span>
+        </a>
+        <a class="res-card" href="https://jvns.ca/blog/2021/09/10/what-are-good-excuses-to-write-about-something/" target="_blank">
+          <span class="res-title">What Are Good Excuses to Write About Something?</span>
+          <span class="res-meta">Free · ~5 min · jvns.ca</span>
+          <span class="res-note">Great for when the idea log feels empty. Practical prompts for engineers.</span>
+        </a>
+      </div>
+
+      <p class="res-group-label">Maggie Appleton · Narrative non-fiction craft</p>
+      <div class="res-grid">
+        <a class="res-card" href="https://maggieappleton.com/narrative-essays" target="_blank">
+          <span class="res-title">The Finest Narrative Non-Fiction Essays</span>
+          <span class="res-meta">Free · ~10 min · maggieappleton.com</span>
+          <span class="res-note">A curated reading list with analysis — she breaks down WHY each essay works. Read the list, then the essays.</span>
+        </a>
+      </div>
+
+      <p class="res-group-label">David Perell · Writing for an online audience</p>
+      <div class="res-grid">
+        <a class="res-card" href="https://perell.com/essay/the-ultimate-guide-to-writing-online/" target="_blank">
+          <span class="res-title">The Ultimate Guide to Writing Online</span>
+          <span class="res-meta">Free · ~30 min · perell.com</span>
+          <span class="res-note">Dense and useful. Covers building a "personal monopoly" — essential for your brand goals.</span>
+        </a>
+        <a class="res-card" href="https://perell.com/note/the-four-kinds-of-luck/" target="_blank">
+          <span class="res-title">The Four Kinds of Luck</span>
+          <span class="res-meta">Free · ~5 min · perell.com</span>
+          <span class="res-note">Study this one structurally — it's a great example of how to build an argument that doesn't feel like an argument.</span>
+        </a>
+      </div>
+
+      <p class="res-group-label">Phil Eaton · What makes a great technical blog</p>
+      <div class="res-grid">
+        <a class="res-card" href="https://notes.eatonphil.com/2024-04-10-what-makes-a-great-tech-blog.html" target="_blank">
+          <span class="res-title">What Makes a Great Technical Blog</span>
+          <span class="res-meta">Free · ~8 min · eatonphil.com</span>
+          <span class="res-note">Written by an engineer, for engineers. Cuts through the noise on what actually matters in technical writing.</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Books Tab -->
+    <div id="tab-books" class="tab-panel">
+      <p class="tab-intro">Don't try to read all of these at once. Phase 1 book is non-negotiable. The rest are for when you're ready to go deeper.</p>
+
+      <div class="book-list">
+        <div class="book-card phase-1-book">
+          <div class="book-phase-tag tag-1">Phase 1 · Start here</div>
+          <div class="book-title">On Writing Well</div>
+          <div class="book-author">William Zinsser</div>
+          <div class="book-note">The single best book on non-fiction writing that exists. Chapter 2 on "Clutter" will directly fix what feels clunky about your current writing. Not free, but worth every cedi. ~$12 on Amazon.</div>
+          <a class="book-link" href="https://www.amazon.com/Writing-Well-Classic-Guide-Nonfiction/dp/0060891548" target="_blank">Find on Amazon →</a>
+        </div>
+
+        <div class="book-card phase-1-book">
+          <div class="book-phase-tag tag-1">Phase 1 · Optional but powerful</div>
+          <div class="book-title">Bird by Bird</div>
+          <div class="book-author">Anne Lamott</div>
+          <div class="book-note">The most human book about the writing process. The chapter on "shitty first drafts" alone is worth the read — it will free you from the perfectionism that kills most writers.</div>
+          <a class="book-link" href="https://www.amazon.com/Bird-Some-Instructions-Writing-Life/dp/0385480016" target="_blank">Find on Amazon →</a>
+        </div>
+
+        <div class="book-card phase-2-book">
+          <div class="book-phase-tag tag-2">Phase 2</div>
+          <div class="book-title">Several Short Sentences About Writing</div>
+          <div class="book-author">Verlyn Klinkenborg</div>
+          <div class="book-note">Unconventional and short. Specifically about sentence-level craft and how to make each sentence earn its place. This is the flow problem, treated at the most granular level.</div>
+          <a class="book-link" href="https://www.amazon.com/Several-Short-Sentences-About-Writing/dp/0307279413" target="_blank">Find on Amazon →</a>
+        </div>
+
+        <div class="book-card phase-2-book">
+          <div class="book-phase-tag tag-2">Phase 2 · Free</div>
+          <div class="book-title">The Elements of Style</div>
+          <div class="book-author">Strunk & White</div>
+          <div class="book-note">Old and short. The writing rules are still correct. Free online in many places — this is the 80-page book everyone quotes. Read it in one sitting.</div>
+          <a class="book-link" href="https://faculty.washington.edu/heagerty/Courses/b572/public/StrunkWhite.pdf" target="_blank">Free PDF →</a>
+        </div>
+
+        <div class="book-card phase-3-book">
+          <div class="book-phase-tag tag-3">Phase 3</div>
+          <div class="book-title">The Sense of Style</div>
+          <div class="book-author">Steven Pinker</div>
+          <div class="book-note">A modern update to Strunk & White, written by a cognitive scientist. Goes deep on why certain sentence structures work on the brain and others don't. For when you want to understand the science behind flow.</div>
+          <a class="book-link" href="https://www.amazon.com/Sense-Style-Thinking-Persons-Writing/dp/0143127799" target="_blank">Find on Amazon →</a>
+        </div>
+
+        <div class="book-card phase-3-book">
+          <div class="book-phase-tag tag-3">Phase 3 · Optional</div>
+          <div class="book-title">Show Your Work!</div>
+          <div class="book-author">Austin Kleon</div>
+          <div class="book-note">Short and visual. About building an audience by sharing your process — the philosophy behind why writing as an engineer is a superpower. Read it in 2 hours.</div>
+          <a class="book-link" href="https://www.amazon.com/Show-Your-Work-Austin-Kleon/dp/076117897X" target="_blank">Find on Amazon →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses Tab -->
+    <div id="tab-courses" class="tab-panel">
+      <p class="tab-intro">Most of what you need is free. The paid options below are included because they're genuinely among the best that exist — not filler.</p>
+
+      <div class="res-grid">
+        <a class="res-card res-card-free" href="https://perell.com/start-here/" target="_blank">
+          <span class="res-badge free-badge">Free email course</span>
+          <span class="res-title">7 Lessons to Write Online</span>
+          <span class="res-meta">David Perell · perell.com</span>
+          <span class="res-note">A 7-day email course. Covers personal monopoly, building an audience, and publishing consistently. Sign up and do one lesson a day.</span>
+        </a>
+        <a class="res-card res-card-free" href="https://perell.com/writing-workshops/" target="_blank">
+          <span class="res-badge free-badge">Free videos</span>
+          <span class="res-title">David Perell's Writing Workshops</span>
+          <span class="res-meta">perell.com/writing-workshops</span>
+          <span class="res-note">Free recorded workshops including a 100-min deep dive on Twitter writing and a walkthrough of his long-form writing process. Highly practical.</span>
+        </a>
+        <a class="res-card res-card-free" href="https://www.classcentral.com/report/writing-free-online-courses/" target="_blank">
+          <span class="res-badge free-badge">Free courses index</span>
+          <span class="res-title">160+ Free Writing Courses</span>
+          <span class="res-meta">classcentral.com</span>
+          <span class="res-note">The most comprehensive index of free writing courses online. Useful when you want to go deep on a specific skill like structure, voice, or editing.</span>
+        </a>
+        <a class="res-card res-card-free" href="https://dev.to/blackgirlbytes/the-ultimate-guide-to-writing-technical-blog-posts-5464" target="_blank">
+          <span class="res-badge free-badge">Free guide</span>
+          <span class="res-title">Ultimate Guide to Technical Blog Posts</span>
+          <span class="res-meta">dev.to · Blackgirlbytes</span>
+          <span class="res-note">Practical and engineer-focused. Covers how to pick topics, structure a post, and write for a specific audience. Directly applicable to your blog.</span>
+        </a>
+        <a class="res-card res-card-paid" href="https://writeofpassage.com/" target="_blank">
+          <span class="res-badge paid-badge">Paid · ~$4,000</span>
+          <span class="res-title">Write of Passage</span>
+          <span class="res-meta">David Perell · writeofpassage.com</span>
+          <span class="res-note">The best cohort-based writing course for online writers. Expensive, but alumni include some of the most successful online writers. Worth saving for if the free resources leave you wanting more structure and community.</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Newsletters Tab -->
+    <div id="tab-newsletters" class="tab-panel">
+      <p class="tab-intro">Subscribe to these for ongoing exposure to good writing. The goal isn't to read everything — it's to keep your reading muscle active weekly.</p>
+
+      <div class="res-grid">
+        <a class="res-card" href="https://perell.com/" target="_blank">
+          <span class="res-badge free-badge">Free</span>
+          <span class="res-title">Monday Musings</span>
+          <span class="res-meta">David Perell · perell.com</span>
+          <span class="res-note">Weekly short essay + links. Great model for how to write with curiosity. Study the format as much as the content.</span>
+        </a>
+        <a class="res-card" href="https://collabfund.com/blog/" target="_blank">
+          <span class="res-badge free-badge">Free</span>
+          <span class="res-title">Collaborative Fund Blog</span>
+          <span class="res-meta">Morgan Housel · collabfund.com</span>
+          <span class="res-note">Housel's full archive. Read one piece per week. Focus on how he opens and closes — those are the most instructive parts.</span>
+        </a>
+        <a class="res-card" href="https://www.lennysnewsletter.com/" target="_blank">
+          <span class="res-badge mixed-badge">Free + Paid</span>
+          <span class="res-title">Lenny's Newsletter</span>
+          <span class="res-meta">Lenny Rachitsky · lennysnewsletter.com</span>
+          <span class="res-note">An engineer turned product writer with 1M+ subscribers. Great model for how to write for both technical and non-technical readers. Some free content, some paid.</span>
+        </a>
+        <a class="res-card" href="https://jvns.ca/" target="_blank">
+          <span class="res-badge free-badge">Free</span>
+          <span class="res-title">Julia Evans's Blog</span>
+          <span class="res-meta">jvns.ca</span>
+          <span class="res-note">Not a newsletter but worth reading regularly. Every post is a masterclass in how to explain something complex simply, without dumbing it down.</span>
+        </a>
+        <a class="res-card" href="https://maggieappleton.com/" target="_blank">
+          <span class="res-badge free-badge">Free</span>
+          <span class="res-title">Maggie Appleton</span>
+          <span class="res-meta">maggieappleton.com</span>
+          <span class="res-note">Designer-engineer who writes long, beautiful essays on technology and culture. A model for what it looks like when an engineer writes with a distinctive voice.</span>
+        </a>
+        <a class="res-card" href="https://tetw.org/Paul_Graham" target="_blank">
+          <span class="res-badge free-badge">Free</span>
+          <span class="res-title">The Electric Typewriter — PG Archive</span>
+          <span class="res-meta">tetw.org</span>
+          <span class="res-note">A curated index of Paul Graham's best essays. Use this as your Phase 1 reading list. One essay per week.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Truths -->
+  <div class="truth-block">
+    <p class="truth-label">Things to remember when this gets hard</p>
+    <ul class="truth-list">
+      <li>Flow is a structural problem, not a vocabulary problem. When writing feels clunky, look at the shape of the piece, not the words.</li>
+      <li>The first draft is supposed to be bad. Separating drafting from editing is one of the most freeing things you can do as a writer.</li>
+      <li>Your engineering background is an asset, not a liability. You're trained to think clearly and explain complex things. Most writers aren't.</li>
+      <li>Consistency beats quality for the first 6 months. Publishing something decent every week beats publishing something great every quarter.</li>
+      <li>Reading is training. Every hour you spend reading good writing is an hour spent learning what good writing feels like from the inside.</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(e, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  function toggle(card) {
+    card.classList.toggle('done');
+    updateProgress();
+    saveState();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.task-card');
+    const done = document.querySelectorAll('.task-card.done');
+    const pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
+    document.getElementById('overall-pct').textContent = pct + '%';
+    document.getElementById('overall-bar').style.width = pct + '%';
+  }
+
+  function saveState() {
+    const cards = document.querySelectorAll('.task-card');
+    const state = Array.from(cards).map(c => c.classList.contains('done'));
+    localStorage.setItem('writing-roadmap-v1', JSON.stringify(state));
+  }
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('writing-roadmap-v1'));
+      if (!saved) return;
+      const cards = document.querySelectorAll('.task-card');
+      cards.forEach((c, i) => {
+        if (saved[i]) c.classList.add('done');
+      });
+      updateProgress();
+    } catch(e) {}
+  }
+
+  loadState();
+</script>
+</body>
+</html>
